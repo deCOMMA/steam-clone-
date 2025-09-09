@@ -4,6 +4,11 @@ import { IUser } from "../../models/IUser";
 import { IUserSupabase } from "../../models/IUser";
 
 
+interface ReqestUserAuth {
+    email: string,
+    password: string,
+}
+
 interface ReqestUser {
     email: string,
     password: string,
@@ -46,14 +51,14 @@ class userSupabaseService {
         }
     }
 
-    async authSignIn(user: IUser) {
+    async authSignIn(user: ReqestUserAuth) {
         const { data, error } = await supabase.auth.signInWithPassword({
             email: user.email,
             password: user.password
         })
 
-        if (error) throw new Error(error.message)
-        return data
+        if (error) { throw new Error(error.message) }
+        return data.session.user
     }
 
     async SignOut() {

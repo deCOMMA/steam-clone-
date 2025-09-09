@@ -10,7 +10,10 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { supabase } from "../supabase/supabaseClient";
 
-
+interface ReqestUserAuth {
+    email: string,
+    password: string,
+}
 
 export default function Auth() {
 
@@ -18,23 +21,29 @@ export default function Auth() {
 
     const [authUser, { error, isLoading }] = userApi.useAuthMutation();
     const { isAuthenticated, user } = useAppSelector(state => state.user)
-    const dispatch = useAppDispatch()
+    const dispatch = useAppDispatch();
+    const { data: userData, refetch } = userApi.useGetCurrentuserQuery();
 
-    const { register, formState: { errors }, handleSubmit } = useForm<IUser>({
+    const { register, formState: { errors }, handleSubmit } = useForm<ReqestUserAuth>({
         mode: "onChange",
     })
 
-    const onSubmit = async (data: IUser) => {
+    const onSubmit = async (data: ReqestUserAuth) => {
         try {
-            const recponse = await authUser(data)
-            const userData = await supabase.auth.getUser()
-            console.log(user);
-            console.log(data);
-            if (recponse != undefined) {
-                dispatch((setUser(recponse.data)))
+            const userData = await authUser(data)
+            if (userData.data) {
+                dispatch(setUser(userData.data))
+                console.log(userData.data)
             }
-        } catch (e) {
 
+            // const userData = userApi.useGetCurrentuserQuery();
+
+            // console.log(userData);
+            // if (recponse != undefined) {
+            //     dispatch((setUser(recponse.data)))
+            // }
+        } catch (e) {
+            console.error('Ошибка авторизации:', error);
         }
     }
 
@@ -63,6 +72,10 @@ export default function Auth() {
                                 <input
                                     {...register("email", {
                                         required: `Поле email обязательное`,
+                                        pattern: {
+                                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                            message: "Некорректный email",
+                                        }
                                     })}
                                     id="labelLogin"
                                     className="auth_block-input"

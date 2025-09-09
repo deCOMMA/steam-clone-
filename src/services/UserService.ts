@@ -3,10 +3,10 @@ import { IUser, IUserSupabase } from '../models/IUser'
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react"
 import { userSupabaseServic } from '../supabase/useSupabase.ts/userSupabaseService';
 
-// interface IResponce {
-//     accessToken: string,
-//     data: IUser
-// }
+interface ReqestUserAuth {
+    email: string,
+    password: string,
+}
 
 interface ReqestUser {
     email: string,
@@ -48,15 +48,15 @@ export const userApi = createApi({
             },
             invalidatesTags: [`User`]
         }),
-        auth: build.mutation<any, IUser>({
-            query: (body) => {
+        auth: build.mutation<IUserSupabase, ReqestUserAuth>({
+            queryFn: async (body) => {
                 try {
-                    const responce = userSupabaseServic.authSignIn(body)
-                    return { responce }
+                    const response = await userSupabaseServic.authSignIn(body);
+                    const userData = await userSupabaseServic.transformUser(response)
+                    return { data: userData };
                 } catch (error: any) {
-                    return error.message
+                    return { error: error.message };
                 }
-
             },
             invalidatesTags: [`User`]
         }),
