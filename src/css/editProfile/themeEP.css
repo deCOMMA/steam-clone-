@@ -1,0 +1,94 @@
+.themeEP_largeText {
+    color: white;
+    font-size: x-large;
+    font-weight: 900;
+}
+.themeEP_span{
+    padding-bottom: 15px;
+    display: block;
+    text-align: left;
+    color: rgb(172, 178, 184);
+    font-size: 16px;
+    font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    font-weight: 300;
+}
+
+
+.themeEP_blockBtn {
+    display: flex;
+    gap: 30px;
+    justify-content: flex-end;
+
+}
+
+
+.themeEP_demo {
+    justify-content: space-around;
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    height: 470px;
+    width: 730px;
+    background-color: rgb(26,30,33);
+}
+ 
+.themeEP_demo_circle{
+    border-radius: 50%;
+    border: 6px solid rgb(41,44,51);
+    height: 170px;
+    width: 170px;
+    transform: scale(0.7);
+    transition: all 0.3s;
+    background-color: var(--color);
+}
+.themeEP_demo_circle:hover{
+    transform: scale(0.9);
+    background-color: var(--color-hover);   
+    box-shadow: 1px 1px 20px 1px rgb(1,1,1,0.6);
+}
+.themeEP_demo_circle-text{
+    text-align: center;
+    color: rgba(172, 178, 184, 0.566);
+}
+.themeEP_demo_circle-text.active{
+        color: rgb(26,159,255,0.7);
+
+}
+
+.themeEP_choice {
+    display: flex;
+    flex-wrap: wrap;
+    height: 470px;
+    width: 100%;
+    background-color: rgb(26,30,33);
+}
+
+
+
+
+
+
+
+
+.themeEP_block-btn{
+    color: rgb(233, 233, 233);
+    border: 1px solid black;
+    margin: 30px 0px 5px 5px;
+    padding: 5px;
+    width: 200px;
+    background-image: linear-gradient(0.25turn,rgb(75, 115, 225),rgb(38, 89, 231));
+    border: none;
+    font-size: 15px;
+    font-weight: 100;
+    border-radius: 3px;
+}
+.cancel{
+        background-image: linear-gradient(0.25turn,rgb(62, 64, 67),rgb(49, 50, 56));
+}
+.themeEP_block-btn:hover{
+    transition:background-image 0.3s ;
+    background-image: linear-gradient(0.25turn,rgb(116, 146, 229),rgb(38, 89, 231));
+}
+.cancel:hover{
+        background-image: linear-gradient(0.25turn,rgb(105, 110, 117),rgb(83, 85, 93));
+}

@@ -1,0 +1,133 @@
+[data-theme="summer"] {
+    --gradient:linear-gradient(rgb(73, 53, 10,0.9), rgb(75, 75, 8,0.9),rgb(72, 97, 13,0.9) );
+    --color: rgb(115,83,26);
+    --color-hover: rgb(130, 94, 31);
+    --button-edit:  rgb(95,76,39);
+    --button-edit-hover :  rgb(96, 71, 15);
+    --asaid :  linear-gradient(rgb(40,24,10),rgb(40,24,10));
+}
+[data-theme="dark"] {
+    --gradient:linear-gradient(rgb(22,22,22,0.9));
+    --color: rgb(22,22,22);
+    --color-hover: rgb(15, 15, 15);
+    --button-edit:  rgb(8,8,9);
+    --button-edit-hover :  rgb(28,28,28);
+    --asaid :  linear-gradient( rgb(16,16,16),rgb(19,19,19));
+}
+:root{
+    --gradient: linear-gradient(rgb(42,37,50,0.9), rgb(59,45,50,0.9),rgb(32,33,45,0.9) );
+    --color: rgb(40,44,48);
+    --color-hover: rgb(60, 66, 72);
+    --button-edit: rgb(43,52,68);
+    --button-edit-hover : rgb(47,59,71);
+    --asaid : linear-gradient(rgb(36,27,34),rgb(25,23,31));
+}
+
+
+.wrapper {
+    min-height: 100vh;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+.container {
+    min-height: 100vh;
+    position: relative;
+    max-width: 970px ;
+    margin: 0 auto;
+    display: grid;
+    grid-template-areas:
+        "profile profile" 
+        "main aside";
+    grid-template-rows: 224px 5fr ;
+    grid-template-columns: 1fr 300px;
+    height: 100vh; 
+    gap: 10px; 
+    background-image: var(--gradient);
+}
+.background{
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("../assets/images/videoframe_6258.png") no-repeat;
+    background-position: 50% 50%;
+    background-size: cover;
+    z-index: -1; 
+    
+}
+ 
+/* ------------------------------------- */
+.profile{
+    grid-area: profile;
+    display: flex;
+    margin: 0 25px;
+    padding: 34px 0;
+    color: rgb(225, 222, 222);
+}
+.profile_avatar{
+    
+}
+.profile_avatar-img{
+    width: 164px;
+}
+.profile_description {
+    margin: 0 18px 0 36px;
+    width: 436px;
+}
+.profile_description-name {
+    font-weight: 600;
+    font-size: 24px;
+}
+.profile_description-secondName {
+    font-size: 14px;
+}
+.profile_description-description {
+    padding-top: 10px;
+    font-size: smaller;
+}
+.profile_settings {
+    
+}
+.profile_settings-edit-btn {
+    background-color: var(--button-edit);
+    padding: 5px 12px;
+    color: rgb(225, 222, 222);
+    transition: all 0.3s  ;
+    border: none; 
+    cursor: pointer; 
+    box-shadow: none;
+    border-radius: 5px;
+}
+
+.profile_settings-edit-btn:hover {
+    color: rgb(255, 255, 255);
+    box-shadow: 3px 3px 30px 1px rgba(1, 1, 1, 0.2);
+    background-color: var(--button-edit-hover);
+}
+/* ------------------------------------- */
+.main {
+    grid-area: main;
+    color: rgb(225, 222, 222);
+}
+/* ------------------------------------- */
+.aside {
+    color: rgb(225, 222, 222);
+    grid-area: aside;
+    padding: 16px;
+    background-image: var(--asaid);
+    display: flex;
+    border-radius: 5px;
+    margin-right: 16px;
+}
+.aside_content {
+    font-size: large;
+}
+ 
+/* ------------------------------------- */
+.footer {
+    grid-area: footer;
+}
+/* ------------------------------------- */

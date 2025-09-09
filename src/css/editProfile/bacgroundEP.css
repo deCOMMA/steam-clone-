@@ -1,0 +1,44 @@
+.backgroundEP_largeText {
+    color: white;
+    font-size: x-large;
+    font-weight: 900;
+}
+.backgroundEP_span{
+    padding-bottom: 15px;
+    display: block;
+    text-align: left;
+    color: rgb(172, 178, 184);
+    font-size: 16px;
+    font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    font-weight: 300;
+}
+
+
+.backgroundEP_blockBtn {
+    display: flex;
+    gap: 30px;
+    justify-content: flex-end;
+}
+
+.backgroundEP_block-btn{
+    color: rgb(233, 233, 233);
+    border: 1px solid black;
+    margin: 30px 0px 5px 5px;
+    padding: 5px;
+    width: 200px;
+    background-image: linear-gradient(0.25turn,rgb(75, 115, 225),rgb(38, 89, 231));
+    border: none;
+    font-size: 15px;
+    font-weight: 100;
+    border-radius: 3px;
+}
+.cancel{
+        background-image: linear-gradient(0.25turn,rgb(62, 64, 67),rgb(49, 50, 56));
+}
+.backgroundEP_block-btn:hover{
+    transition:background-image 0.3s ;
+    background-image: linear-gradient(0.25turn,rgb(116, 146, 229),rgb(38, 89, 231));
+}
+.cancel:hover{
+        background-image: linear-gradient(0.25turn,rgb(105, 110, 117),rgb(83, 85, 93));
+}
