@@ -9,15 +9,7 @@ const AuthComponent = ({ children }: { children: React.ReactNode }) => {
     const dispatch = useAppDispatch();
     const { data: userData, error, isLoading, refetch } = userApi.useGetCurrentuserQuery()
 
-    useEffect(() => {
-        if (userData) {
-            dispatch(setUser(userData));
-            console.log("User data loaded:", userData);
-        } else if (error) {
-            console.error("Error loading user:", error);
-            dispatch(clearUser());
-        }
-    }, [userData, error, dispatch]);
+
 
     useEffect(() => {
         dispatch(setLoading(true));

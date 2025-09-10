@@ -9,7 +9,7 @@ class UserTable {
             const { data, error } = await supabase.from('users')
                 .insert([
                     {
-                        //                        id: userData.id,
+                        id: userData.id,
                         registrationData: userData.registrationData,
                         profileName: userData.profileName,
                         admin: userData.admin,
@@ -23,9 +23,19 @@ class UserTable {
                     }
                 ]
                 ).select()
-            console.log(data)
+            if (error) {
+                console.error('Supabase error:', error);
+                console.error('Error details:', error.details);
+                console.error('Error message:', error.message);
+                console.error('Error code:', error.code);
+                throw error;
+            }
+
+            console.log('User inserted successfully:', data);
+            return data;
         } catch (error) {
-            return error
+            console.error('Error in setUserTable:', error);
+            throw error;
         }
     }
 }

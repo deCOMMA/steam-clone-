@@ -1,6 +1,6 @@
 
 export interface IUser {
-    //    id: string,
+    id: string,
     login: string,
     password: string,
     email: string,
@@ -13,12 +13,13 @@ export interface IUser {
     // friendRequestList: number[] | null,
     admin: boolean | null,
     country: string | null,
-    //avatar: string | null,
+    avatar: string | null,
     theme: string | null,
 }
 
 export interface IUserSupabase {
     id: string,
+    user_id: string;
     login: string,
     email: string,
     profileName: string | null,

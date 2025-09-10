@@ -20,7 +20,7 @@ export const userApi = createApi({
     baseQuery: fetchBaseQuery({ baseUrl: `/` }),
     tagTypes: [`User`],
     endpoints: (build) => ({
-        getCurrentuser: build.query<IUserSupabase, void>({
+        getCurrentuser: build.query<Promise<IUserSupabase>, void>({
             queryFn: async () => {
                 try {
                     const session = await userSupabaseServic.getSession();
@@ -60,19 +60,22 @@ export const userApi = createApi({
             },
             invalidatesTags: [`User`]
         }),
-        editGeneralProfile: build.mutation<IUser, { userData: IUser, id: string }>({
-            query: ({ userData, id }) => {
-                const token = localStorage.getItem('token');
-                return {
-                    url: `users/${id}`,
-                    method: `PATCH`,
-                    body: userData,
-                    headers: {
-                        Authorization: `Bearer ${token}`,
+        updateUserProfile: build.mutation<IUserSupabase[], Partial<IUserSupabase>>({
+            queryFn: async (updates) => {
+                try {
+                    const session = await userSupabaseServic.getSession();
+                    if (!session?.user) {
+                        return { error: 'No user session' };
                     }
+                    const userId = session.user.id;
+
+                    const updatedUser = await userSupabaseServic.updateUserProfile(userId, updates);
+                    return { data: updatedUser };
+                } catch (error: any) {
+                    return { error: error.message };
                 }
             },
-            invalidatesTags: [`User`]
+            invalidatesTags: ['User']
         }),
         editAvatarProfile: build.mutation<IUser, { userAvatar: IUser, id: string }>({
             query: ({ userAvatar, id }) => {

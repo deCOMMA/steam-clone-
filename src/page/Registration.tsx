@@ -39,6 +39,7 @@ export default function Registration() {
 
             if (response.user) {
                 const userData: IUser = {
+                    id: response.user.id,
                     email: data.email,
                     login: data.login,
                     password: data.password,
@@ -48,12 +49,13 @@ export default function Registration() {
                     registrationData: new Date().toISOString(),
                     admin: false,
                     country: data.country,
-                    theme: null
+                    theme: null,
+                    avatar: null,
                 };
 
                 try {
                     const responce = await userTableEditor.setUserTable(userData);
-
+                    console.log(responce)
                     setModalActive(true);
 
                 } catch (e: any) {

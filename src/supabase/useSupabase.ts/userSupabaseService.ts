@@ -66,22 +66,69 @@ class userSupabaseService {
         if (error) throw error;
     }
 
-    transformUser(supabaseUser: any): IUserSupabase {
-        return {
-            id: supabaseUser.id,
-            email: supabaseUser.email,
-            login: supabaseUser.user_metadata?.login || '',
-            profileName: supabaseUser.user_metadata?.profileName || '',
-            realName: supabaseUser.user_metadata?.realName || null,
-            description: supabaseUser.user_metadata?.description || null,
-            registrationData: supabaseUser.user_metadata?.registrationData
-                ? supabaseUser.user_metadata.registrationData
-                : null,
-            country: supabaseUser.user_metadata?.country || null,
-            avatar: supabaseUser.user_metadata?.avatar || null,
-            theme: supabaseUser.user_metadata?.theme || null,
-            admin: supabaseUser.user_metadata?.admin || false
-        };
+    async updateUserProfile(userId: string, updates: Partial<IUserSupabase>) {
+        // Важно! Обновляем запись в таблице 'users', а не в метаданных auth
+        const { data, error } = await supabase
+            .from('users') // Убедитесь, что ваша таблица называется именно 'users'
+            .update(updates)
+            .eq('id', userId) // Важно: обновляем запись по ID
+            .select() // Возвращаем обновленную запись
+
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        return data; // Возвращаем обновленные данные пользователя
+    }
+
+    async transformUser(supabaseUser: any): Promise<IUserSupabase> {
+        try {
+            // Сначала пытаемся получить данные из вашей таблицы users
+            const { data: userData, error } = await supabase
+                .from('users')
+                .select('*')
+                .eq('id', supabaseUser.id)
+                .single();
+
+            if (error) {
+                console.warn('User not found in custom table, using auth data:', error);
+                // Если нет данных в вашей таблице, используем данные из auth
+                return {
+                    id: supabaseUser.id,
+                    user_id: supabaseUser.id,
+                    email: supabaseUser.email,
+                    login: supabaseUser.user_metadata?.login || '',
+                    profileName: supabaseUser.user_metadata?.profileName || '',
+                    realName: supabaseUser.user_metadata?.realName || null,
+                    description: supabaseUser.user_metadata?.description || null,
+                    registrationData: supabaseUser.user_metadata?.registrationData || null,
+                    country: supabaseUser.user_metadata?.country || null,
+                    avatar: supabaseUser.user_metadata?.avatar || null,
+                    theme: supabaseUser.user_metadata?.theme || null,
+                    admin: supabaseUser.user_metadata?.admin || false
+                };
+            }
+
+            // Если есть данные в вашей таблице, используем их
+            return {
+                id: userData.id,
+                user_id: userData.user_id || userData.id,
+                email: userData.email,
+                login: userData.login,
+                profileName: userData.profileName,
+                realName: userData.realName,
+                description: userData.description,
+                registrationData: userData.registrationData,
+                country: userData.country,
+                avatar: userData.avatar,
+                theme: userData.theme,
+                admin: userData.admin
+            };
+        } catch (error) {
+            console.error('Error transforming user:', error);
+            throw error;
+        }
     }
 }
 

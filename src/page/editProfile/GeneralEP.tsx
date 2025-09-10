@@ -8,14 +8,13 @@ import { useForm } from "react-hook-form";
 import "../../css/editProfile/generalEP.css"
 import { countries } from "../../assets/sth/countries";
 import { IUser } from "../../models/IUser";
-import { isRouteErrorResponse } from "react-router-dom";
 import { userApi } from "../../services/UserService";
-import { authSlice } from "../../store/reducers/authSlicer";
+import { updateUser } from "../../store/reducers/authSlicer";
 
 const GeneralEP = () => {
 
     const dispatch = useAppDispatch()
-    const [edit, { error, isLoading }] = userApi.useEditGeneralProfileMutation();
+    const [edit, { error, isLoading }] = userApi.useUpdateUserProfileMutation();
     const { user } = useAppSelector(select => select.user)
     const { register, formState: { errors }, reset, handleSubmit } = useForm<IUser>({
         mode: "onChange",
@@ -39,16 +38,14 @@ const GeneralEP = () => {
         })
     }
 
-    // const onSubmit = async (data: IUser) => {
-    //     try {
-    //         if (user?.id) {
-    //             const response = await edit({ id: user?.id, userData: data }).unwrap();
-    //             dispatch(authSlice.actions.patchUser(response));
-    //         }
-    //     } catch (e) {
-    //         console.log('Error updating profile:', e);
-    //     }
-    // }
+    const onSubmit = async (data: IUser) => {
+        try {
+            const updatedData = await edit(data).unwrap();
+            dispatch(updateUser(updatedData[0]))
+        } catch (e) {
+            console.log('Error updating profile:', e);
+        }
+    }
 
     return (
         <div className="edit">
@@ -62,7 +59,7 @@ const GeneralEP = () => {
                         </div>
                         <span className="generalEP_span">Укажите имя и данные своего профиля. Дополнительная информация, например, ваше настоящее имя, поможет друзьям найти вас в сообществе Steam.</span>
                         <span className="generalEP_span">Ваше имя профиля и аватар представляют вас в Steam и должны быть подходящими для любой аудитории.</span>
-                        <form /*onSubmit={handleSubmit(onSubmit)}*/>
+                        <form onSubmit={handleSubmit(onSubmit)}>
                             <div className="generalEP_mediumText">
                                 ОБЩИЙ
                             </div>
