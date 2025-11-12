@@ -67,24 +67,21 @@ class userSupabaseService {
     }
 
     async updateUserProfile(userId: string, updates: Partial<IUserSupabase>) {
-        // Важно! Обновляем запись в таблице 'users', а не в метаданных auth
         const { data, error } = await supabase
-            .from('users') // Убедитесь, что ваша таблица называется именно 'users'
+            .from('users')
             .update(updates)
-            .eq('id', userId) // Важно: обновляем запись по ID
-            .select() // Возвращаем обновленную запись
-
+            .eq('id', userId)
+            .select()
 
         if (error) {
             throw new Error(error.message);
         }
 
-        return data; // Возвращаем обновленные данные пользователя
+        return data;
     }
 
     async transformUser(supabaseUser: any): Promise<IUserSupabase> {
         try {
-            // Сначала пытаемся получить данные из вашей таблицы users
             const { data: userData, error } = await supabase
                 .from('users')
                 .select('*')
@@ -93,7 +90,6 @@ class userSupabaseService {
 
             if (error) {
                 console.warn('User not found in custom table, using auth data:', error);
-                // Если нет данных в вашей таблице, используем данные из auth
                 return {
                     id: supabaseUser.id,
                     user_id: supabaseUser.id,
@@ -110,7 +106,6 @@ class userSupabaseService {
                 };
             }
 
-            // Если есть данные в вашей таблице, используем их
             return {
                 id: userData.id,
                 user_id: userData.user_id || userData.id,
